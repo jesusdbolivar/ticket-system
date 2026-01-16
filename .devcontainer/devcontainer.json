@@ -1,0 +1,18 @@
+{
+    "name": "development",
+    "image": "node:24.13.0-bookworm",
+    "runArgs": [
+        "--volume=/var/run/docker.sock:/var/run/docker.sock",
+        "--network=host"
+    ],
+    "features": {
+        "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "burkeholland.simple-react-snippets"
+            ]
+        }
+    }
+}
