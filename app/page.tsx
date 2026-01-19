@@ -1,13 +1,30 @@
-"use client"
+import Link from "next/link";
 
-import {createSupabaseClient} from "@/src/supabase-utils/client"
-import { useEffect } from "react";
+export const metadata = {
+  title: "My App Page Title",
+};
 
-export default function Home() {
-  useEffect(()=>{
-    const supabase = createSupabaseClient();
-    supabase.storage.listBuckets().then((result)=>{
-      console.log("Bucket List", result);      
-    })
-  },[])
+export default function Page() {
+  return (
+    <div>
+      <h1>Hello App Page</h1>
+      <ul>
+        <li>
+          <Link className="highlight" href="/client-component">
+            Page with <strong>Client Component</strong> usage
+          </Link>
+        </li>
+        <li>
+          <Link className="highlight" href="/server-component">
+            <strong>Server Component only</strong> Sample
+          </Link>
+        </li>
+        <li>
+          <Link className="highlight" href="/server-action">
+            Page with <strong>Server Action</strong> usage
+          </Link>
+        </li>
+      </ul>
+    </div>
+  );
 }
