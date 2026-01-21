@@ -1,3 +1,4 @@
+import { Database } from "@/supabase";
 import { createServerClient } from "@supabase/ssr";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -11,7 +12,7 @@ export const getSupabaseReqResClient = ({ request }:props) => {
     value: NextResponse.next({ request: request})
   };
 
-  const supabase = createServerClient(
+  const supabase = createServerClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
