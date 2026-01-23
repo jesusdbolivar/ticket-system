@@ -11,13 +11,13 @@ interface Props{
 export function TicketList({tickets}:Props){
     return (
         <table>
-            <head>
+            <thead>
                 <tr>
                     <th>ID</th>
                     <th></th>
                     <th>Status</th>
                 </tr>
-            </head>
+            </thead>
             <tbody>{tickets.map((ticket:Ticket) => (
                 <tr key={ticket.id}>
                     <td>{ticket.id}</td>
