@@ -1,5 +1,6 @@
+import Link from "next/link"
 
-interface Ticket{
+export interface Ticket{
     id:number,
     title:string,
     status:string,
@@ -21,7 +22,7 @@ export function TicketList({tickets}:Props){
             <tbody>{tickets.map((ticket:Ticket) => (
                 <tr key={ticket.id}>
                     <td>{ticket.id}</td>
-                    <td>{ticket.title}</td>
+                    <td><Link href={`/tickets/details/${ticket.id}`}>{ticket.title}</Link></td>
                     <td>{ticket.status}</td>
                 </tr>
             ))}</tbody>
