@@ -2,6 +2,7 @@
 import { getSupabaseBrowserClient } from "@/src/supabase-utils/browserClient";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function Nav(){
     const pathname = usePathname();
@@ -9,6 +10,17 @@ export default function Nav(){
     const inactiveProps = {};
     const supabase = getSupabaseBrowserClient();
     const router = useRouter();
+    useEffect(()=>{
+        const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
+            
+            if(event === "SIGNED_OUT"){
+                router.push("/")
+            }
+        })
+        return () => {
+            authListener.subscription.unsubscribe();
+        }
+    }, [])
 
     return (
         <nav>
@@ -31,9 +43,7 @@ export default function Nav(){
                         className="secondary"
                         onClick={(event)=>{
                             event.preventDefault()
-                            supabase.auth.signOut().then(()=>{
-                                router.push("/")
-                            })
+                            supabase.auth.signOut()
                         }}
                     >Log out</Link>
                 </li>
