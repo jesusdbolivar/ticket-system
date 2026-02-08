@@ -1,11 +1,15 @@
 "use client"
+import { getSupabaseBrowserClient } from "@/src/supabase-utils/browserClient";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 export default function Nav(){
     const pathname = usePathname();
-    const activeProps = {className: "contrast"}
-    const inactiveProps = {} 
+    const activeProps = {className: "contrast"};
+    const inactiveProps = {};
+    const supabase = getSupabaseBrowserClient();
+    const router = useRouter();
+
     return (
         <nav>
             <ul>
@@ -23,7 +27,14 @@ export default function Nav(){
                     <Link
                         role="button"
                         href="/logout"
+                        prefetch={false}
                         className="secondary"
+                        onClick={(event)=>{
+                            event.preventDefault()
+                            supabase.auth.signOut().then(()=>{
+                                router.push("/")
+                            })
+                        }}
                     >Log out</Link>
                 </li>
             </ul>
